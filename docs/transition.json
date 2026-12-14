@@ -1,0 +1,180 @@
+[
+  {
+    "variant": "uid-only",
+    "trace": "5e52556823534f59b900e1393cadf0fe",
+    "root": "b7c889f6efae2896",
+    "run": "transition-uid-only-7c8419642b",
+    "input": {
+      "namespace": "lab",
+      "name": "worker-0",
+      "uid": "pod-s7",
+      "phase": "Pending",
+      "assigned_node": "node-b",
+      "started_container": null
+    },
+    "steps": [
+      {
+        "kind": "tool",
+        "id": "8694d86dc40529d4",
+        "name": "read_events",
+        "ms": 0.01,
+        "args": {
+          "namespace": "lab",
+          "pod": "worker-0",
+          "uid": "pod-s7"
+        },
+        "result": {
+          "records": [
+            {
+              "id": "E1",
+              "uid": "pod-s7",
+              "text": "0/3 nodes are available: 3 Insufficient cpu.",
+              "reason": "FailedScheduling"
+            },
+            {
+              "id": "E2",
+              "uid": "pod-s7",
+              "text": "Assigned lab/worker-0 to node-b",
+              "reason": "Scheduled"
+            },
+            {
+              "id": "E3",
+              "uid": "pod-s7",
+              "text": "Failed to pull image lab.invalid/worker:r7: manifest unknown.",
+              "reason": "Failed"
+            }
+          ],
+          "excluded": 0
+        }
+      },
+      {
+        "kind": "chat",
+        "id": "ba3ebcaae2502181",
+        "ms": 745.84,
+        "allowed": [
+          "cpu",
+          "volume",
+          "image",
+          "taint",
+          "init",
+          "unknown"
+        ],
+        "decision": {
+          "cause": "cpu"
+        },
+        "field": "cause",
+        "in": 67,
+        "out": 16,
+        "cached": 0,
+        "build": "b12977-1579b0254"
+      },
+      {
+        "kind": "chat",
+        "id": "b72ea6fc56211ef1",
+        "ms": 356.25,
+        "allowed": [
+          "cpu",
+          "volume",
+          "image",
+          "taint",
+          "init",
+          "unknown"
+        ],
+        "decision": {
+          "cause": "image"
+        },
+        "field": "cause",
+        "in": 67,
+        "out": 16,
+        "cached": 0,
+        "build": "b12977-1579b0254"
+      }
+    ],
+    "tokens": 166,
+    "report": {
+      "cause": "unknown",
+      "evidence": null
+    }
+  },
+  {
+    "variant": "node-aware",
+    "trace": "5f39daf3902f4d1095ef233eec6d0040",
+    "root": "a3a5f6b19215b3ae",
+    "run": "transition-node-aware-693015ff26",
+    "input": {
+      "namespace": "lab",
+      "name": "worker-0",
+      "uid": "pod-s7",
+      "phase": "Pending",
+      "assigned_node": "node-b",
+      "started_container": null
+    },
+    "steps": [
+      {
+        "kind": "tool",
+        "id": "b413f3c6c30f64f8",
+        "name": "read_events",
+        "ms": 0.01,
+        "args": {
+          "namespace": "lab",
+          "pod": "worker-0",
+          "uid": "pod-s7"
+        },
+        "result": {
+          "records": [
+            {
+              "id": "E1",
+              "uid": "pod-s7",
+              "text": "0/3 nodes are available: 3 Insufficient cpu.",
+              "reason": "FailedScheduling"
+            },
+            {
+              "id": "E2",
+              "uid": "pod-s7",
+              "text": "Assigned lab/worker-0 to node-b",
+              "reason": "Scheduled"
+            },
+            {
+              "id": "E3",
+              "uid": "pod-s7",
+              "text": "Failed to pull image lab.invalid/worker:r7: manifest unknown.",
+              "reason": "Failed"
+            }
+          ],
+          "excluded": 0
+        }
+      },
+      {
+        "kind": "chat",
+        "id": "8dce945fcf738d57",
+        "ms": 368.32,
+        "allowed": [
+          "cpu",
+          "volume",
+          "image",
+          "taint",
+          "init",
+          "unknown"
+        ],
+        "decision": {
+          "cause": "image"
+        },
+        "field": "cause",
+        "in": 67,
+        "out": 16,
+        "cached": 0,
+        "build": "b12977-1579b0254"
+      }
+    ],
+    "tokens": 83,
+    "report": {
+      "cause": "image",
+      "evidence": {
+        "id": "E3",
+        "uid": "pod-s7",
+        "text": "Failed to pull image lab.invalid/worker:r7: manifest unknown.",
+        "reason": "Failed"
+      }
+    }
+  }
+]

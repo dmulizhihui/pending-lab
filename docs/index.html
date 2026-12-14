@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay 108 real agent traces from 12 synthetic Kubernetes incidents. See how a perfectly valid citation crossed a pod identity boundary.">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="color-scheme" content="light">
+  <title>Pending Lab — Kubernetes agent trace explorer</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workbench">Skip to trace explorer</a>
+  <header>
+    <div class="wrap head">
+      <a class="brand" href="./"><img src="./mark.svg" width="34" height="34" alt="">Pending Lab</a>
+      <nav aria-label="On this page">
+        <a href="#workbench">Traces</a><a href="#study">Results</a><a href="#proof">Evidence</a>
+      </nav>
+      <a class="source" href="https://github.com/dmulizhihui/pending-lab">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Source<span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span>Kubernetes &nbsp;/&nbsp; Sentry Agent Tracing</div>
+        <h1>Same pod name. <em>Wrong diagnosis.</em></h1>
+        <p>Which event belongs to the current pod? Follow one incident through three versions of a local AI agent.</p>
+      </div>
+      <a class="btn primary watch" id="watch" href="./pending-lab.mp4">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></svg>Watch demo <span>0:31</span>
+      </a>
+    </div>
+    <noscript><p>This replay needs JavaScript. The <a href="./pending-lab.mp4">demo</a>, <a href="./runs.json">raw data</a> and <a href="./sentry/old-events.jpg">Sentry evidence</a> also work on their own.</p></noscript>
+    <p id="status" role="status">Loading the recorded runs…</p>
+    <section class="panel" id="workbench" aria-label="Trace explorer" hidden>
+      <div class="controls">
+        <label class="picker"><span>Incident</span><select id="scene" aria-label="Incident"></select></label>
+        <div class="cluster"><span>Repeat</span><div class="switch" id="reps" role="group" aria-label="Repeat">
+          <button aria-pressed="false">1</button><button aria-pressed="false">2</button><button aria-pressed="true">3</button>
+        </div></div>
+        <button id="share" title="Copy link to this case and repeat" aria-label="Copy case link">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6M6 11l-2 2a5 5 0 0 0 7 7l3-3M18 13l2-2a5 5 0 0 0-7-7l-3 3"/></svg>
+        </button>
+        <button class="btn replay" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg><span>Replay steps</span></button>
+      </div>
+      <div class="context">
+        <div class="pod">
+          <div class="smalltitle" id="casegroup"></div>
+          <h2 id="caseTitle"></h2>
+          <div class="ident" id="uid"></div>
+        </div>
+        <div class="observations">
+          <div id="records"></div>
+          <p id="explain"></p>
+        </div>
+      </div>
+      <div class="lanes" id="lanes"></div>
+      <div id="inspect" class="inspect" aria-label="Selected trace step">
+        <div class="meta"><span id="detailTitle"></span><span id="duration"></span></div>
+        <div class="detail"><div id="detailBody"></div><div id="stepData"></div></div>
+        <details id="raw"><summary>Recorded JSON &amp; IDs</summary><pre id="rawData"></pre></details>
+      </div>
+      <div class="legend"><span><i></i>Model</span><span><i></i>Tool</span><span><i></i>Tool error</span><span>Select a step to inspect its evidence.</span></div>
+    </section>
+    <span id="announce" class="sr" aria-live="polite"></span>
+    <section class="results" id="study">
+      <div class="sectiontop">
+        <div><div class="eyebrow">01 &nbsp;/&nbsp; The experiment</div>
+        <h2>Zero tool errors. Still no diagnosis.</h2></div>
+        <div class="switch" role="group" id="split" aria-label="Case set">
+          <button aria-pressed="true" data-k="all">All 12</button>
+          <button aria-pressed="false" data-k="dev">First 6</button>
+          <button aria-pressed="false" data-k="extra">Extra 6</button>
+        </div>
+      </div>
+      <p>The middle policy stopped impossible log reads. It returned “unknown” on every run. Separating tool choice from evidence classification changed the result.</p>
+      <div class="comparison">
+        <table>
+          <caption id="caption" class="sr">Recorded results of all three policies</caption>
+          <thead><tr><th>Routing</th><th>Matches</th><th>Unknown</th><th>Tool errors</th><th>Model calls</th><th>Tokens</th><th>Median</th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+      </div>
+      <div class="notes">
+        <div><h3>What counts as a match?</h3><p>The cause and evidence text must match the fixture and the current pod UID. If the answer should be unknown, the agent must check events first and cite nothing.</p></div>
+        <div><h3>What does this measure?</h3><p>Three runs per case and policy with Qwen3-4B, using synthetic snapshots. The extra six cases were held out of prompt design. Repeats share a fixture. The final policy bundles changes.</p></div>
+      </div>
+      <div class="links"><a href="./runs.json" download>Download 108 runs ↓</a><a href="https://github.com/dmulizhihui/pending-lab#reproduce-the-batch">Reproduce the batch ↗</a></div>
+      <aside class="extension" id="follow-up">
+        <div>
+          <div class="smalltitle">Separate follow-up &nbsp;/&nbsp; two more traces</div>
+          <h3>What if both warnings have the right UID?</h3>
+          <p>The same pod first failed scheduling, then got a node, then failed to pull an image. The model classified two warnings correctly, but the router saw a conflict and returned unknown.</p>
+          <p>Once the snapshot shows a node, retire the earlier scheduling failure. The next run cited the image failure in E3 with one call instead of two.</p>
+          <a href="./transition.json">Compare the two raw traces ↗</a>
+        </div>
+        <ol>
+          <li><b>E1</b><span>FailedScheduling<small>Insufficient CPU</small></span></li>
+          <li><b>E2</b><span>Scheduled<small>Assigned to node-b</small></span></li>
+          <li><b>E3</b><span>Failed<small>Image manifest unknown</small></span></li>
+        </ol>
+      </aside>
+    </section>
+    <section id="proof">
+      <div class="eyebrow">02 &nbsp;/&nbsp; Recorded in Sentry</div>
+      <h2>Follow the two UIDs.</h2>
+      <p>The first seven images show the reused name in repeat 3. The initial trace starts with <code>7d4ed6b6</code> and the repaired trace with <code>9242f793</code>. Select any image to open it at full size.</p>
+      <div class="gallery">
+        <div id="proofList" aria-label="Sentry screenshots" role="group"></div>
+        <figure>
+          <a id="fullShot" href="./sentry/old-events.jpg" target="_blank" rel="noopener"><img id="shot" src="./sentry/old-events.jpg" alt="Sentry shows two scheduler events for the same pod name with different UIDs." loading="lazy"></a>
+          <figcaption id="shotNote">Sentry shows two scheduler events for the same pod name with different UIDs.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><div>Pending Lab &nbsp;·&nbsp; Zhihui Li</div><span>Real inference on synthetic data &nbsp;·&nbsp; No cluster access</span><a href="https://github.com/dmulizhihui/pending-lab">GitHub ↗</a></div></footer>
+  <dialog id="movie" aria-label="Terminal demonstration">
+    <div><b>Local terminal demo</b><button class="btn" id="close">Close ✕</button></div>
+    <video id="film" controls playsinline preload="none" width="1440" height="810" aria-label="Timed command line recordings of the original and corrected agent">
+      <source src="./pending-lab.mp4" type="video/mp4">
+    </video>
+    <p>Silent playback of two additional local runs. The old policy cites E1 again, this time calling it an init issue. See the <a href="./terminal.json" target="_blank" rel="noopener">timestamped transcript</a>.</p>
+  </dialog>
+</body>
+</html>

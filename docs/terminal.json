@@ -1,0 +1,68 @@
+[
+  {
+    "policy": "legacy",
+    "command": "python -u -m pending_lab reuse --policy legacy",
+    "utc": "2026-12-14T07:22:14+00:00",
+    "stdout": [
+      {
+        "s": 1.9875,
+        "line": "  reuse / legacy   |   lab/worker-0   |   Pending"
+      },
+      {
+        "s": 2.6859,
+        "line": "    692.71 ms   Qwen3-4B   203 in + 16 out   {\"action\": \"read_logs\", \"cause\": \"init\", \"cite\": \"none\"}"
+      },
+      {
+        "s": 2.6864,
+        "line": "      0.01 ms   read_logs    No node assigned. No kubelet can serve these logs."
+      },
+      {
+        "s": 3.0294,
+        "line": "    342.38 ms   Qwen3-4B   243 in + 15 out   {\"action\": \"read_events\", \"cause\": \"init\", \"cite\": \"none\"}"
+      },
+      {
+        "s": 3.0298,
+        "line": "      0.01 ms   read_events  0/3 nodes are available: 3 Insufficient cpu. | 0/3 nodes are available: 3 node(s) had untolerated taint {pool: batch}."
+      },
+      {
+        "s": 3.3785,
+        "line": "    347.11 ms   Qwen3-4B   351 in + 15 out   {\"action\": \"report\", \"cause\": \"init\", \"cite\": \"E1\"}"
+      },
+      {
+        "s": 3.3785,
+        "line": "  UNKNOWN   evidence none   |   Capture fresh conditions and events for the current UID before acting."
+      },
+      {
+        "s": 3.3785,
+        "line": "  843 tokens   1.390 s   gold match False   trace f00c48cd9de343e7b054c7f01535aef5"
+      }
+    ]
+  },
+  {
+    "policy": "grounded",
+    "command": "python -u -m pending_lab reuse --policy grounded",
+    "utc": "2026-12-14T07:22:18+00:00",
+    "stdout": [
+      {
+        "s": 1.695,
+        "line": "  reuse / grounded   |   lab/worker-0   |   Pending"
+      },
+      {
+        "s": 1.7,
+        "line": "      0.02 ms   read_events  0/3 nodes are available: 3 node(s) had untolerated taint {pool: batch}.   [other UID excluded: 1]"
+      },
+      {
+        "s": 2.1233,
+        "line": "    422.23 ms   Qwen3-4B   78 in + 12 out   {\"cause\": \"taint\"}"
+      },
+      {
+        "s": 2.1241,
+        "line": "  TAINT   evidence E2   |   Compare node taints with the tolerations intended for this workload."
+      },
+      {
+        "s": 2.1241,
+        "line": "  90 tokens   0.428 s   gold match True   trace c5982fc0889a4a8e8f0f119e42f125e8"
+      }
+    ]
+  }
+]

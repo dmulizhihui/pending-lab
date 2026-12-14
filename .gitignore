@@ -1,0 +1,22 @@
+# Credentials and private output
+.env
+.env.*
+*.private
+*.key
+local/
+out/
+*.gguf
+*.bin
+*.log
+*.zip
+*.pem
+*.session
+# Local development
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+.DS_Store
+Thumbs.db
